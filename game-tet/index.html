@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đại Chiến Câu Hỏi Ngày Tết</title>
+<meta property="og:title" content="Đại Chiến Câu Hỏi Ngày Tết">
+<meta property="og:description" content="Về quê ăn Tết, họ hàng hỏi dồn. Bạn né được mấy câu?">
+<meta name="theme-color" content="#A5101B">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#A5101B radial-gradient(circle at 50% -10%,#E23B2E,#8E0C18 70%) fixed;color:#FFF6E0;min-height:100dvh;display:flex;justify-content:center}
+main{width:100%;max-width:480px;min-height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));position:relative;overflow:hidden;z-index:1}
+section{display:none;flex:1;flex-direction:column}section.on{display:flex}
+h1{font-size:clamp(34px,10.5vw,46px);font-weight:900;line-height:1.12;color:#FFD76A;text-shadow:0 4px 0 #6B0610;text-align:center;text-wrap:balance}
+.mid{margin:auto 0;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.crowd{display:flex;justify-content:center}.crowd svg{width:31%;margin:0 -2%}
+p{line-height:1.5;font-weight:500}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.big{background:#FFD76A;color:#6B0610;font-weight:900;font-size:20px;border-radius:99px;padding:16px 42px;box-shadow:0 5px 0 #B4791B}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #B4791B}
+.ghost{background:none;font-weight:700;text-decoration:underline;padding:12px}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;font-weight:700}
+.bar{height:11px;background:#5C0710;border-radius:9px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:#FFD76A;border-radius:9px;transition:width .5s}
+#h2{background:#7CE3A1}.bar i.low{background:#FF8A4C!important}
+.row{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-top:10px}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:250px}
+#face{width:min(46vw,190px)}#face.shake{animation:sh .4s}#face.hop{animation:hp .5s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}@keyframes hp{40%{transform:translateY(-14px) scale(1.04)}}
+.who{font-weight:900;color:#FFD76A;font-size:18px}.hint{font-size:13px;opacity:.85}
+.bubble{background:#FFF6E0;color:#3A0A0F;border-radius:22px;padding:14px 18px;font-size:19px;font-weight:700;text-align:center;line-height:1.4;width:100%;min-height:84px;display:flex;align-items:center;justify-content:center}
+.time{height:6px;background:#5C0710;border-radius:9px;margin:10px 0}.time i{display:block;height:100%;background:#FFF6E0;border-radius:9px}
+.cards{display:grid;gap:10px}
+.card{background:#FFF6E0;color:#3A0A0F;border-radius:16px;padding:13px 14px;text-align:left;font-size:15px;font-weight:500;line-height:1.4;box-shadow:0 4px 0 #D9A441;display:flex;gap:11px;align-items:center}
+.card b{font-size:12px;background:#A5101B;color:#FFF6E0;border-radius:8px;padding:5px 0;width:56px;text-align:center;flex:none}
+.card:disabled{opacity:.4}.card.pick{opacity:1;outline:4px solid #FFD76A}
+.petal{position:fixed;top:-20px;width:13px;height:13px;border-radius:60% 0 60% 0;background:#FFD23F;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110dvh) rotate(540deg)}}
+.title{font-size:clamp(28px,8.5vw,38px);font-weight:900;color:#FFD76A;line-height:1.2}
+.money{font-size:26px;font-weight:900}
+small{font-size:12px;opacity:.75;text-align:center;display:block}
+@media(prefers-reduced-motion:reduce){.petal{display:none}#face{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="s0" class="on">
+<div class="mid">
+<h1>Đại Chiến Câu Hỏi Ngày Tết</h1>
+<div class="crowd" id="crowd"></div>
+<p>Bạn về quê ăn Tết. Họ hàng đã chờ sẵn.<br>Chọn câu đáp sao cho <b>vui cả nhà</b> mà bạn <b>không "toang"</b>.</p>
+<p class="hint">Mẹo: mỗi người thích một kiểu trả lời, đọc kỹ gợi ý dưới tên.</p>
+<button class="big" id="go">Vào nhà thôi</button>
+</div>
+<small>Bản demo · Lưu Quốc Huy</small>
+</section>
+<section id="s1">
+<div class="hud"><div>Hòa khí cả nhà<div class="bar"><i id="h1"></i></div></div><div>Tinh thần của bạn<div class="bar"><i id="h2"></i></div></div></div>
+<div class="row"><span id="num"></span><span id="money"></span></div>
+<div class="stage"><div id="face"></div><div class="who" id="who"></div><div class="hint" id="hint"></div></div>
+<div class="bubble" id="q" aria-live="polite"></div>
+<div class="time"><i id="t"></i></div>
+<div class="cards" id="cards"></div>
+</section>
+<section id="s2">
+<div class="mid">
+<div id="endface" style="width:170px"></div>
+<div class="title" id="title"></div>
+<p id="desc"></p>
+<div class="money" id="total"></div>
+<p class="hint" id="stat"></p>
+<button class="big" id="share">Thách bạn bè</button>
+<button class="ghost" id="again">Chơi lại</button>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const PEOPLE={
+ coba:{n:'Cô Ba',h:'Mê được khen',love:'khen',hate:'gat',skin:'#F2C29B',hair:'#2B1B17',shirt:'#8E3BB5',type:'bun'},
+ chutu:{n:'Chú Tư',h:'Khoái nói đùa, ghét vòng vo',love:'hai',hate:'lang',skin:'#D99A6C',hair:'#1F1A18',shirt:'#1D6FB8',type:'short',mus:1},
+ bano:{n:'Bà Nội',h:'Chỉ muốn cháu thật lòng',love:'that',hate:'gat',skin:'#F0C7A4',hair:'#D9D6D2',shirt:'#7A4A2B',type:'bun',gl:1},
+ thimuoi:{n:'Thím Mười',h:'Đang hóng chuyện, đổi chủ đề là quên ngay',love:'lang',hate:'that',skin:'#EDB78F',hair:'#5A2D14',shirt:'#D8452E',type:'curl'}
+};
+const CARD={khen:'KHEN',hai:'ĐÙA',that:'THẬT',lang:'LẢNG',gat:'GẮT'};
+// câu hỏi: người hỏi, câu, các đáp án [kiểu, lời]
+const Q=[
+['coba','Lương tháng bao nhiêu rồi con?',{khen:'Dạ chưa bằng tiền chợ Tết cô sắm đâu, mâm nhà cô hoành tráng quá!',hai:'Dạ đủ để mỗi tháng buồn đúng một lần ạ.',that:'Dạ cũng vừa đủ sống, con đang cố tăng thêm.',lang:'Ủa cô ơi, mứt dừa này cô mua đâu vậy?',gat:'Cô hỏi để cho con thêm hả cô?'}],
+['coba','Sao nhìn con mập lên vậy?',{khen:'Tại cơm nhà cô ngon quá, con nhớ cả năm đó.',hai:'Dạ con tích trữ để ăn Tết cho chuyên nghiệp.',that:'Dạ năm nay con ít vận động thiệt.',lang:'Cô cắt tóc mới hả? Nhìn lạ ghê!',gat:'Cô cũng đâu có ốm đi ạ.'}],
+['chutu','Bao giờ cho chú ăn đám cưới?',{khen:'Phải kiếm được người phong độ như chú đã.',hai:'Chú để dành phong bì đi, càng lâu càng dày.',that:'Dạ con chưa tính, muốn lo công việc trước.',lang:'Chú ơi, nồi thịt kho hình như cạn nước rồi.',gat:'Chú lo chuyện của chú trước đi ạ.'}],
+['chutu','Làm nghề gì mà suốt ngày ôm cái máy tính?',{khen:'Dạ học theo chú đó, làm gì cũng phải tới nơi.',hai:'Dạ con làm ôsin cho máy tính, nó trả lương.',that:'Dạ con làm nội dung với web, khách ở xa lắm.',lang:'Năm nay mai nhà mình nở đẹp chú ha.',gat:'Nói chú cũng không hiểu đâu.'}],
+['bano','Năm nay ở nhà được mấy bữa hả cháu?',{khen:'Ở đâu cũng không bằng cơm nội nấu.',hai:'Ở tới khi nội đuổi thì thôi ạ.',that:'Dạ được bốn bữa, con tiếc lắm. Tối con ngủ với nội.',lang:'Nội ăn trầu không, con têm cho.',gat:'Con bận lắm nội ơi.'}],
+['bano','Đi làm xa có ăn uống đàng hoàng không?',{khen:'Ăn đâu cũng không ngon bằng nội nấu.',hai:'Dạ mì gói nhận con làm người nhà rồi.',that:'Dạ có bữa bận quá con bỏ, từ nay con sửa.',lang:'Nội ơi, cái áo này nội mặc đẹp quá.',gat:'Con lớn rồi mà nội.'}],
+['thimuoi','Con nhà người ta mua xe rồi đó, còn con?',{khen:'Thím nắm tin nhanh hơn cả đài truyền hình!',hai:'Con cũng mua rồi, mua trong mơ tối qua.',that:'Dạ con chưa đủ tiền, đang để dành.',lang:'Mà thím nghe vụ nhà ông Sáu đầu ngõ chưa?',gat:'Vậy thím qua nhà người ta ăn Tết đi.'}],
+['thimuoi','Có người yêu chưa, thím giới thiệu cho?',{khen:'Thím mà làm mai thì cả xóm có đôi.',hai:'Dạ con đang yêu công việc, nó hay ghen lắm.',that:'Dạ con chưa muốn quen ai lúc này.',lang:'Thím ơi, bánh tét năm nay thím gói khéo ghê.',gat:'Thím giới thiệu cho con thím trước đi.'}],
+['coba','Hồi đó học giỏi lắm mà, giờ sao rồi?',{khen:'Nhờ hồi đó cô hay nhắc con học đó cô.',hai:'Giờ con giỏi nhất là ngủ nướng ạ.',that:'Dạ con đang học thêm cái mới, chậm mà chắc.',lang:'Cô ơi, em nhà mình cao lên nhiều ha!',gat:'Cô còn nhớ chuyện hồi đó hả?'}],
+['chutu','Làm với chú một ly cho có Tết chứ?',{khen:'Ly này con xin kính sức khỏe của chú.',hai:'Con uống trà đá, say là con hỏi lương chú đó.',that:'Dạ con không uống được, con xin ly trà.',lang:'Chú ơi ngoài sân có ai kêu kìa.',gat:'Con không uống, chú đừng ép.'}],
+['bano','Cháu còn nhớ cách gói bánh chưng không?',{khen:'Bánh nội gói là nhất làng, con nhớ hoài.',hai:'Con nhớ phần ăn là rõ nhất ạ.',that:'Dạ con quên rồi, nội chỉ lại con nghe.',lang:'Để con đi rửa lá trước nha nội.',gat:'Ra chợ mua cho lẹ nội ơi.'}],
+['thimuoi','Năm sau tính làm gì lớn không?',{khen:'Tính học thím cách biết hết chuyện trong xóm.',hai:'Con tính trúng số, đang chờ duyệt.',that:'Con muốn mở một việc nhỏ của riêng con.',lang:'Thím có trúng lô tô tối qua không?',gat:'Nói ra thím đi kể hết à?'}]
+];
+function face(p,mood){const P=PEOPLE[p];
+ const mouth=mood>0?'<path d="M38 68q12 14 24 0z" fill="#7A1A1A"/>':mood<0?'<path d="M39 74q11-10 22 0" fill="none" stroke="#5A2A20" stroke-width="3.5" stroke-linecap="round"/>':'<path d="M42 71h16" stroke="#5A2A20" stroke-width="3.5" stroke-linecap="round"/>';
+ const brow=mood<0?'M28 40l15 6M72 40l-15 6':'M29 42q7-5 14 0M57 42q7-5 14 0';
+ const hair=P.type==='bun'?`<circle cx="50" cy="11" r="11" fill="${P.hair}"/><path d="M18 52Q16 16 50 16t32 36q-8-20-32-24Q26 32 18 52z" fill="${P.hair}"/>`:P.type==='curl'?[[22,40],[25,26],[38,18],[52,15],[66,19],[77,28],[80,42]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="11" fill="${P.hair}"/>`).join(''):`<path d="M19 46Q18 14 50 15t31 31q-10-16-31-15T19 46z" fill="${P.hair}"/>`;
+ return `<svg viewBox="0 0 100 112" role="img" aria-label="${P.n}"><path d="M14 112q4-28 36-28t36 28z" fill="${P.shirt}"/><ellipse cx="50" cy="54" rx="32" ry="36" fill="${mood<0?'#E8866B':P.skin}"/>${hair}<path d="${brow}" fill="none" stroke="#3A1E16" stroke-width="3.5" stroke-linecap="round"/><circle cx="37" cy="52" r="3.8" fill="#2A140E"/><circle cx="63" cy="52" r="3.8" fill="#2A140E"/>${P.gl?'<g fill="none" stroke="#6B4A1F" stroke-width="2.5"><circle cx="37" cy="52" r="10"/><circle cx="63" cy="52" r="10"/><path d="M47 52h6"/></g>':''}${mood>0?'<circle cx="27" cy="64" r="5" fill="#F0776C" opacity=".6"/><circle cx="73" cy="64" r="5" fill="#F0776C" opacity=".6"/>':''}${P.mus?'<path d="M36 65q14-8 28 0-14-2-28 0z" fill="#1F1A18"/>':''}${mouth}</svg>`}
+let ac;function beep(f,d=.12,at=0,type='triangle'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const show=id=>document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+const N=8,SEC=12;let list,i,calm,mind,money,combo,good,raf,end,locked;
+function bars(){[['h1',calm],['h2',mind]].forEach(([id,v])=>{$(id).style.width=Math.max(0,v)+'%';$(id).classList.toggle('low',v<=30)});$('money').textContent='Lì xì: '+money+'k'+(combo>1?'  ×'+combo:'')}
+function start(){list=mix(Q).slice(0,N);i=0;calm=60;mind=70;money=0;combo=0;good=0;show('s1');ask()}
+function ask(){const [p,q,a]=list[i],P=PEOPLE[p];locked=false;
+ $('face').innerHTML=face(p,0);$('face').className='';$('who').textContent=P.n;$('hint').textContent=P.h;$('q').textContent=q;$('num').textContent=`Câu ${i+1}/${N}`;bars();
+ // luôn có ít nhất một lá hợp ý, không cho chọn hết lá an toàn
+ const others=mix(Object.keys(a).filter(k=>k!==P.love)).slice(0,2);
+ $('cards').innerHTML=mix([P.love,...others]).map(k=>`<button class="card" data-k="${k}"><b>${CARD[k]}</b><span>${a[k]}</span></button>`).join('');
+ end=performance.now()+SEC*1000;cancelAnimationFrame(raf);tick()}
+function tick(){const left=Math.max(0,end-performance.now());$('t').style.width=left/SEC/10+'%';if(left<=0)return answer(null);raf=requestAnimationFrame(tick)}
+function answer(btn){if(locked)return;locked=true;cancelAnimationFrame(raf);
+ const [p,,a]=list[i],P=PEOPLE[p],k=btn&&btn.dataset.k;
+ document.querySelectorAll('.card').forEach(c=>{c.disabled=true});if(btn)btn.classList.add('pick');
+ let dc,dm,mood,say;
+ if(!k){dc=-10;dm=-18;mood=-1;say='Cứng họng luôn hả con?'}
+ else if(k===P.love){dc=12;dm=k==='that'?-4:4;mood=1;say={coba:'Trời ơi cái miệng dẻo quá! Lì xì nè!',chutu:'Ha ha! Được, chú chịu thua!',bano:'Ngoan lắm, lại đây nội cho.',thimuoi:'Ờ ha, đâu kể thím nghe coi!'}[p]}
+ else if(k===P.hate){dc=-22;dm=k==='gat'?10:-12;mood=-1;say=k==='gat'?'Ủa? Ăn nói vậy đó hả!':'Đừng đánh trống lảng nha.'}
+ else if(k==='gat'){dc=-18;dm=8;mood=-1;say='Mẹ nó đâu, ra mà dạy con này!'}
+ else{dc=2;dm=-9;mood=0;say='Ờ... vậy hả. Mà nói nghe nè...'}
+ if(mood>0){combo++;good++;money+=(p==='bano'?100:50)*Math.min(combo,4);beep(660);beep(990,.18,.1)}else{combo=0;if(mood<0){beep(180,.3,0,'sawtooth');navigator.vibrate&&navigator.vibrate(90)}else beep(330)}
+ calm=Math.min(100,calm+dc);mind=Math.min(100,mind+dm);bars();
+ $('face').innerHTML=face(p,mood);$('face').className=mood>0?'hop':mood<0?'shake':'';$('q').textContent=say;
+ setTimeout(()=>{i++;(calm<=0||mind<=0||i>=N)?finish():ask()},1600)}
+function finish(){let t,d,m=1,p='bano';
+ if(calm<=0){t='Kẻ Phá Mâm Cỗ';d='Cả nhà quay sang méc mẹ bạn. Mùng 1 chưa qua đã bị cho ra rửa chén.';m=-1;p='coba'}
+ else if(mind<=0){t='Người Trốn Sau Cây Mai';d='Bạn kiệt sức, giả vờ nghe điện thoại rồi chuồn mất.';m=-1;p='thimuoi'}
+ else if(good>=7){t='Bậc Thầy Đối Đáp';d='Ai cũng vui, ví thì dày. Năm sau cả họ xin bạn dạy lại.';p='chutu'}
+ else if(good>=5){t='Cháu Cưng Của Nội';d='Khéo ăn khéo nói, sống sót đẹp qua cái Tết này.'}
+ else{t='Chiến Binh Sống Sót';d='Hơi toát mồ hôi, nhưng vẫn còn được ăn bánh chưng.';m=0;p='chutu'}
+ $('endface').innerHTML=face(p,m);$('title').textContent=t;$('desc').textContent=d;$('total').textContent='Tiền lì xì: '+money+'.000đ';$('stat').textContent=`Đáp trúng ý ${good}/${N} câu`;$('share').textContent='Thách bạn bè';show('s2')}
+$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)answer(c)});
+$('go').onclick=start;$('again').onclick=start;
+$('share').onclick=async()=>{const text=`Mình được danh hiệu "${$('title').textContent}" với ${money}.000đ lì xì. Bạn né được mấy câu hỏi ngày Tết?`,url=location.href.split('#')[0];
+ try{if(navigator.share)await navigator.share({title:document.title,text,url});else{await navigator.clipboard.writeText(text+' '+url);$('share').textContent='Đã sao chép link'}}catch(e){}};
+$('crowd').innerHTML=face('coba',1)+face('bano',1)+face('chutu',1);
+for(let n=0;n<14;n++){const e=document.createElement('i');e.className='petal';e.style.cssText=`left:${Math.random()*100}vw;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s`;document.body.append(e)}
+</script>
+</body>
+</html>
